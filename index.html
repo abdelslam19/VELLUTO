@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VELLUTO — أتيليه الشنط والـ Body Splash | Milano</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100F'/%3E%3Cpath d='M22 26V20a10 10 0 0 1 20 0v6' fill='none' stroke='%23FAF9F6' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M16 26h32l3 26H13l3-26z' fill='none' stroke='%23FAF9F6' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Cormorant Garamond (Italian Editorial Serif) & Tajawal (Clean Arabic UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --ivory: #FAF9F6;
+      --alabaster: #F2EFE9;
+      --espresso: #11100F;
+      --ink-soft: #4A453F;
+      --ink-muted: #78716A;
+      --bronze: #9A7B56;
+      --border: #E5E0D8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--espresso);
+      font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif-lux {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 0.16em;
+    }
+
+    .font-serif-editorial {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    .editorial-card .img-box img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-card:hover .img-box img {
+      transform: scale(1.045);
+    }
+
+    .variant-pill {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+
+    .variant-pill:hover {
+      border-color: var(--espresso);
+      color: var(--espresso);
+    }
+
+    .variant-pill.active {
+      border-color: var(--espresso);
+      background: var(--espresso);
+      color: var(--ivory);
+    }
+
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(-100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ivory);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC7BB;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#11100F]">
+
+  <!-- 1. TOP SCROLLING ANNOUNCEMENT MARQUEE -->
+  <div class="marquee-wrap bg-[#11100F] text-[#FAF9F6] text-[11px] sm:text-xs font-medium overflow-hidden py-2.5 border-b border-[#2A2622]">
+    <div id="marqueeTrack" class="marquee-track items-center gap-12 whitespace-nowrap"></div>
+  </div>
+
+  <!-- 2. MINIMALIST STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/92 backdrop-blur-md border-b border-[#E5E0D8]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wide text-[#4A453F]">
+        <a href="#collection" class="hover:text-[#9A7B56] transition">الشنط</a>
+        <a href="#splashes" class="hover:text-[#9A7B56] transition">Body Splash</a>
+        <a href="#maison" class="hover:text-[#9A7B56] transition">عن الدار</a>
+      </nav>
+
+      <a href="#top" id="headerBrand" class="font-serif-lux text-2xl sm:text-[28px] font-semibold text-[#11100F] md:absolute md:left-1/2 md:-translate-x-1/2">
+        VELLUTO
+      </a>
+
+      <button id="openCartBtn" type="button" aria-label="فتح حقيبة التسوق"
+        class="flex items-center gap-2 text-xs font-medium text-[#11100F] hover:text-[#9A7B56] active:scale-95 transition py-2">
+        <span class="hidden sm:inline">الحقيبة</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1.5 13H4.5L6 8z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 016 0v2" />
+        </svg>
+        <span id="headerCartCount" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#11100F] text-[#FAF9F6] text-[10px] font-bold flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. FULL-BLEED CINEMATIC HERO -->
+  <section id="top" class="relative w-full h-[78vh] min-h-[520px] max-h-[820px] overflow-hidden bg-[#1D1B18]">
+    <img
+      id="heroImage"
+      src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=1800&q=85"
+      alt="VELLUTO Milanese Leather Collection"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      onerror="this.src='https://placehold.co/1600x900/2B2622/FAF9F6?text=VELLUTO+MILANO'"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#11100F]/80 via-[#11100F]/28 to-transparent"></div>
+
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-end pb-14 sm:pb-20">
+      <div class="max-w-xl text-[#FAF9F6]">
+        <p class="font-serif-lux text-xs sm:text-sm uppercase text-[#E5D7C3] mb-3">
+          Milano • Autumn / Winter
+        </p>
+        <h1 class="font-serif-editorial text-4xl sm:text-6xl font-medium leading-[1.12] tracking-wide mb-4">
+          Timeless Form.<br />
+          <span class="italic font-normal text-[#F2EFE9]">Quiet Presence.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-[#E5E0D8] font-light leading-relaxed mb-7 max-w-md">
+          شنط جلدية بتصاميم إيطالية هادئة بألوان كلاسيكية — الأسود، البني الداكن، البيج، والأبيض — مع مجموعة Body Splash ناعمة وثابتة.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#collection"
+            class="px-8 py-3.5 bg-[#FAF9F6] text-[#11100F] text-xs sm:text-sm font-bold tracking-wide hover:bg-[#9A7B56] hover:text-[#FAF9F6] transition duration-300">
+            استكشفي المجموعة
+          </a>
+          <a href="#splashes"
+            class="px-7 py-3.5 border border-[#FAF9F6]/60 text-[#FAF9F6] text-xs sm:text-sm font-medium hover:bg-[#FAF9F6]/10 transition duration-300">
+            مجموعة العطور
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDITORIAL COLLECTION (BAGS) -->
+  <section id="collection" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 scroll-mt-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E0D8] pb-6 mb-10">
+      <div>
+        <p class="font-serif-lux text-xs uppercase text-[#9A7B56] mb-1.5">The Collection</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-[#11100F]">مجموعة الشنط الكلاسيكية</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[#78716A]">درجات محايدة هادئة • أسود، بني، بيج، وأبيض</p>
+    </div>
+
+    <div id="bagsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12"></div>
+  </section>
+
+  <!-- 5. SPLIT EDITORIAL 'THE MAISON' -->
+  <section id="maison" class="bg-[#F2EFE9] border-y border-[#E5E0D8] scroll-mt-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
+      <div class="px-6 sm:px-14 lg:px-20 py-16 sm:py-24 flex flex-col justify-center">
+        <p class="font-serif-lux text-xs uppercase text-[#9A7B56] mb-3">The Maison</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-medium text-[#11100F] mb-6 leading-snug">
+          Crafted in Neutral Tones,<br />Designed for Every Hour.
+        </h2>
+        <p class="text-sm sm:text-base text-[#4A453F] leading-loose mb-5">
+          تأسست <strong class="font-semibold text-[#11100F]">VELLUTO</strong> على فكرة بسيطة: القطعة الأنيقة لا تحتاج إلى ألوان صاخبة لتلفت الانتباه. كل شنطة وكل زجاجة Body Splash مختارة لتتناغم مع خزانتك اليومية بسهولة، من الصباح في الجامعة أو العمل حتى سهرات المساء.
+        </p>
+        <p class="text-sm text-[#78716A] leading-relaxed mb-8">
+          نركز على الألوان الكلاسيكية الخالدة — الأسود العميق، البني الإسبريسو، البيج الدافئ، والأبيض اللؤلؤي — مع تغليف بسيط وراقٍ يصلك حتى باب منزلك.
+        </p>
+        <div class="grid grid-cols-2 gap-6 pt-6 border-t border-[#DED8CE]">
+          <div>
+            <p class="font-serif-editorial text-2xl text-[#11100F]">100 EGP</p>
+            <p id="maisonDiscountNote" class="text-xs text-[#78716A] mt-1">خصم تلقائي فوق 1000 ج.م</p>
+          </div>
+          <div>
+            <p class="font-serif-editorial text-2xl text-[#11100F]">Free Ship</p>
+            <p id="maisonShipNote" class="text-xs text-[#78716A] mt-1">شحن مجاني فوق 1500 ج.م</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative min-h-[420px] lg:min-h-[620px] bg-[#E5E0D8] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1200&q=85"
+          alt="VELLUTO Craftsmanship Neutral Leather"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/900x1100/E5E0D8/11100F?text=THE+MAISON'"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DEDICATED BODY SPLASH SECTION -->
+  <section id="splashes" class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 scroll-mt-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E0D8] pb-6 mb-10">
+      <div>
+        <p class="font-serif-lux text-xs uppercase text-[#9A7B56] mb-1.5">Fragrance Atelier</p>
+        <h2 class="text-2xl sm:text-3xl font-medium text-[#11100F]">مجموعة الـ Body Splash</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-[#78716A]">روائح ناعمة بثبات يدوم طوال اليوم</p>
+    </div>
+
+    <div id="splashesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12"></div>
+  </section>
+
+  <!-- 7. MINIMALIST LUXURY FOOTER -->
+  <footer class="bg-[#11100F] text-[#FAF9F6] pt-16 pb-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+      <a href="#top" id="footerBrand" class="font-serif-lux text-3xl sm:text-4xl font-medium text-[#FAF9F6] mb-3">
+        VELLUTO
+      </a>
+      <p class="text-xs text-[#9C948A] tracking-wide mb-8">
+        Milano Inspired • Leather Bags &amp; Fine Body Mist
+      </p>
+
+      <div class="flex items-center gap-8 text-xs font-medium text-[#E5E0D8] mb-10">
+        <a id="footerIgLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-[#9A7B56] transition">
+          Instagram
+        </a>
+        <span class="w-1 h-1 rounded-full bg-[#9A7B56]"></span>
+        <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-[#9A7B56] transition">
+          WhatsApp
+        </a>
+        <span class="w-1 h-1 rounded-full bg-[#9A7B56]"></span>
+        <a href="#collection" class="hover:text-[#9A7B56] transition">
+          المجموعة
+        </a>
+      </div>
+
+      <div class="w-full border-t border-[#2A2622] pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#78716A]">
+        <p>© <span id="yearNow"></span> VELLUTO. جميع الحقوق محفوظة.</p>
+        <p>شحن لجميع المحافظات • طلب مباشر عبر واتساب</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. SLIDE-OUT CART DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-[#11100F]/55 backdrop-blur-[2px]"></div>
+
+  <aside id="cartDrawer" aria-label="حقيبة التسوق"
+    class="drawer-panel fixed top-0 left-0 z-50 h-full w-full max-w-[420px] bg-[#FAF9F6] border-r border-[#E5E0D8] flex flex-col shadow-2xl">
+    <div class="px-6 py-5 border-b border-[#E5E0D8] flex items-center justify-between">
+      <div>
+        <h3 class="text-base font-bold text-[#11100F]">حقيبة التسوق</h3>
+        <p id="drawerItemCountText" class="text-[11px] text-[#78716A]">0 قطعة مختارة</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="إغلاق الحقيبة"
+        class="p-2 text-[#4A453F] hover:text-[#11100F] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-6 py-4 bg-[#F2EFE9] border-b border-[#E5E0D8]">
+      <div class="flex items-center justify-between text-xs mb-2">
+        <span id="progressDiscountText" class="font-medium text-[#11100F]">متبقي 1000 ج.م لخصم 100 ج.م</span>
+        <span id="progressShipText" class="text-[11px] text-[#9A7B56] font-bold"></span>
+      </div>
+      <div class="w-full h-1.5 bg-[#DFD9CE] overflow-hidden">
+        <div id="progressBarFill" class="h-full bg-[#9A7B56] transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+
+    <div class="px-6 py-5 bg-[#FAF9F6] border-t border-[#E5E0D8] space-y-3">
+      <div class="flex items-center justify-between text-xs text-[#4A453F]">
+        <span>المجموع الفرعي</span>
+        <span id="summarySubtotal">0 ج.م</span>
+      </div>
+      <div id="summaryDiscountRow" class="hidden flex items-center justify-between text-xs text-[#9A7B56] font-bold">
+        <span>خصم الطلب التلقائي</span>
+        <span id="summaryDiscount">-0 ج.م</span>
+      </div>
+      <div class="flex items-center justify-between text-xs text-[#4A453F]">
+        <span>التوصيل</span>
+        <span id="summaryShipping">65 ج.م</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-bold text-[#11100F] pt-3 border-t border-[#E5E0D8]">
+        <span>الإجمالي النهائي</span>
+        <span id="summaryTotal">0 ج.م</span>
+      </div>
+
+      <a id="checkoutWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+        class="mt-2 w-full py-3.5 bg-[#11100F] text-[#FAF9F6] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#9A7B56] transition duration-300 opacity-50 pointer-events-none">
+        <span>إتمام الطلب عبر واتساب</span>
+      </a>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#11100F] text-[#FAF9F6] text-xs font-medium px-5 py-3 shadow-xl opacity-0 pointer-events-none translate-y-3">
+    تمت الإضافة إلى الحقيبة
+  </div>
+
+  <!-- 9. JAVASCRIPT (CONFIG & STORE LOGIC) -->
+  <script>
+    const CONFIG = {
+      brand: "VELLUTO",
+      currency: "ج.م",
+      whatsappPhone: "201061959392",
+      instagramUrl: "https://instagram.com", // ضع رابط صفحة إنستجرام
+      shippingCost: 65,
+      discountThreshold: 1000,
+      discountAmount: 100,
+      freeShippingThreshold: 1500,
+      marqueeItems: [
+        "خصم تلقائي 100 ج.م على الطلبات فوق 1000 ج.م",
+        "شحن مجاني لجميع المحافظات فوق 1500 ج.م",
+        "ألوان كلاسيكية هادئة: أسود • بني • بيج • أبيض",
+        "اطلبي الآن مباشرة عبر واتساب"
+      ],
+      bags: [
+        {
+          id: "bag-nero",
+          name: "Borsa Nero",
+          subtitle: "شنطة سوداء كلاسيكية",
+          price: 750,
+          img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+          variants: ["أسود مطفي", "أسود لامع"]
+        },
+        {
+          id: "bag-espresso",
+          name: "Milano Brown",
+          subtitle: "شنطة بني داكن فخمة",
+          price: 790,
+          img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=800&q=80",
+          variants: ["بني إسبريسو", "كافيه"]
+        },
+        {
+          id: "bag-crema",
+          name: "Sofia Beige",
+          subtitle: "شنطة بيج هادئة وعملية",
+          price: 820,
+          img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80",
+          variants: ["بيج دافئ", "كريمي"]
+        },
+        {
+          id: "bag-bianca",
+          name: "Bianca White",
+          subtitle: "شنطة بيضاء ناعمة للسهرات",
+          price: 690,
+          img: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800&q=80",
+          variants: ["أبيض نقي", "أوف وايت"]
+        }
+      ],
+      splashes: [
+        {
+          id: "splash-eva",
+          name: "Eva Skin Clinic Mist",
+          subtitle: "إيفا بادي سبلاش يومي",
+          price: 185,
+          img: "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=800&q=80",
+          variants: ["فانيليا", "جوز هند", "توت"]
+        },
+        {
+          id: "splash-bf",
+          name: "Body Fantasies",
+          subtitle: "بودي فانتازي الأصلي",
+          price: 260,
+          img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80",
+          variants: ["فانيليا", "كوتون كاندي", "وايت مسك"]
+        },
+        {
+          id: "splash-vs",
+          name: "Victoria's Secret Mist",
+          subtitle: "فيكتوريا سيكريت بادي ميست",
+          price: 490,
+          img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80",
+          variants: ["Pure Seduction", "Vanilla Lace", "Love Spell"]
+        },
+        {
+          id: "splash-bbw",
+          name: "Bath & Body Works",
+          subtitle: "باث آند بودي وركس ميست",
+          price: 540,
+          img: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=800&q=80",
+          variants: ["Warm Vanilla", "In The Stars", "A Thousand Wishes"]
+        }
+      ]
+    };
+
+    const cart = new Map();
+    const activeVariants = new Map();
+    [...CONFIG.bags, ...CONFIG.splashes].forEach((p) => {
+      activeVariants.set(p.id, p.variants[0] || "");
+    });
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const toast = el("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+      }, 2200);
+    }
+
+    function openDrawer() {
+      el("drawerBackdrop").classList.add("open");
+      el("cartDrawer").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      el("drawerBackdrop").classList.remove("open");
+      el("cartDrawer").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function buildProductCard(item) {
+      const card = document.createElement("article");
+      card.className = "editorial-card flex flex-col";
+
+      const imgWrap = document.createElement("div");
+      imgWrap.className = "img-box relative aspect-[4/5] bg-[#EFECE6] overflow-hidden mb-4";
+
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = item.name;
+      img.loading = "lazy";
+      img.className = "w-full h-full object-cover object-center";
+      img.onerror = () => {
+        img.src = `https://placehold.co/600x750/EFECE6/11100F?text=${encodeURIComponent(item.name)}`;
+      };
+      imgWrap.appendChild(img);
+
+      const header = document.createElement("div");
+      header.className = "flex items-start justify-between gap-3 mb-1";
+
+      const title = document.createElement("h3");
+      title.className = "text-sm sm:text-base font-bold text-[#11100F]";
+      title.textContent = item.name;
+
+      const price = document.createElement("span");
+      price.className = "text-sm font-bold text-[#9A7B56] whitespace-nowrap";
+      price.textContent = `${item.price} ${CONFIG.currency}`;
+      header.append(title, price);
+
+      const sub = document.createElement("p");
+      sub.className = "text-xs text-[#78716A] mb-3";
+      sub.textContent = item.subtitle;
+
+      const variantsWrap = document.createElement("div");
+      variantsWrap.className = "flex flex-wrap gap-1.5 mb-4";
+      item.variants.forEach((v) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `variant-pill px-2.5 py-1 text-[11px] font-medium ${activeVariants.get(item.id) === v ? "active" : ""}`;
+        btn.textContent = v;
+        btn.addEventListener("click", () => {
+          activeVariants.set(item.id, v);
+          variantsWrap.querySelectorAll(".variant-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+        variantsWrap.appendChild(btn);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "mt-auto w-full py-2.5 border border-[#11100F] text-[#11100F] text-xs font-bold hover:bg-[#11100F] hover:text-[#FAF9F6] transition duration-300";
+      addBtn.textContent = "أضف إلى الحقيبة";
+      addBtn.addEventListener("click", () => {
+        const variant = activeVariants.get(item.id);
+        const key = `${item.id}__${variant}`;
+        if (cart.has(key)) {
+          cart.get(key).qty += 1;
+        } else {
+          cart.set(key, { item, variant, qty: 1 });
+        }
+        updateCartUI();
+        showToast(`تمت إضافة ${item.name} (${variant})`);
+      });
+
+      card.append(imgWrap, header, sub, variantsWrap, addBtn);
+      return card;
+    }
+
+    function renderCollections() {
+      const bagsGrid = el("bagsGrid");
+      const splashesGrid = el("splashesGrid");
+      if (bagsGrid) {
+        bagsGrid.innerHTML = "";
+        CONFIG.bags.forEach((bag) => bagsGrid.appendChild(buildProductCard(bag)));
+      }
+      if (splashesGrid) {
+        splashesGrid.innerHTML = "";
+        CONFIG.splashes.forEach((sp) => splashesGrid.appendChild(buildProductCard(sp)));
+      }
+    }
+
+    function updateCartUI() {
+      let count = 0;
+      let subtotal = 0;
+      const items = [];
+
+      cart.forEach((entry, key) => {
+        count += entry.qty;
+        subtotal += entry.item.price * entry.qty;
+        items.push({ key, ...entry });
+      });
+
+      const hasDiscount = subtotal >= CONFIG.discountThreshold;
+      const discount = hasDiscount ? CONFIG.discountAmount : 0;
+      const hasFreeShip = subtotal >= CONFIG.freeShippingThreshold;
+      const shipping = count === 0 ? 0 : hasFreeShip ? 0 : CONFIG.shippingCost;
+      const total = Math.max(0, subtotal - discount) + shipping;
+
+      el("headerCartCount").textContent = String(count);
+      el("drawerItemCountText").textContent = `${count} قطعة مختارة`;
+
+      const pct = Math.min(100, Math.round((subtotal / CONFIG.freeShippingThreshold) * 100));
+      el("progressBarFill").style.width = `${pct}%`;
+
+      if (hasDiscount) {
+        el("progressDiscountText").textContent = `تم تفعيل خصم ${CONFIG.discountAmount} ${CONFIG.currency}`;
+      } else {
+        el("progressDiscountText").textContent = `متبقي ${Math.max(0, CONFIG.discountThreshold - subtotal)} ${CONFIG.currency} لخصم ${CONFIG.discountAmount} ${CONFIG.currency}`;
+      }
+
+      if (hasFreeShip) {
+        el("progressShipText").textContent = "شحن مجاني مفعّل";
+      } else {
+        el("progressShipText").textContent = `الشحن المجاني فوق ${CONFIG.freeShippingThreshold} ${CONFIG.currency}`;
+      }
+
+      const container = el("cartItemsContainer");
+      container.innerHTML = "";
+
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "py-16 text-center text-sm text-[#78716A]";
+        empty.textContent = "حقيبتك فارغة حالياً. اختاري شنطة أو Body Splash للبدء.";
+        container.appendChild(empty);
+      } else {
+        items.forEach(({ key, item, variant, qty }) => {
+          const row = document.createElement("div");
+          row.className = "flex gap-4 pb-5 border-b border-[#E5E0D8]";
+
+          const img = document.createElement("img");
+          img.src = item.img;
+          img.alt = item.name;
+          img.className = "w-20 h-24 object-cover bg-[#EFECE6] shrink-0";
+
+          const info = document.createElement("div");
+          info.className = "flex-1 flex flex-col justify-between min-w-0";
+
+          const top = document.createElement("div");
+          const name = document.createElement("h4");
+          name.className = "text-sm font-bold text-[#11100F] truncate";
+          name.textContent = item.name;
+          const vText = document.createElement("p");
+          vText.className = "text-[11px] text-[#78716A]";
+          vText.textContent = variant;
+          top.append(name, vText);
+
+          const bottom = document.createElement("div");
+          bottom.className = "flex items-center justify-between gap-2 mt-2";
+
+          const qtyBox = document.createElement("div");
+          qtyBox.className = "flex items-center border border-[#E5E0D8]";
+
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.className = "w-7 h-7 text-sm font-bold hover:bg-[#F2EFE9]";
+          minus.textContent = "−";
+          minus.addEventListener("click", () => {
+            if (qty <= 1) cart.delete(key);
+            else cart.get(key).qty -= 1;
+            updateCartUI();
+          });
+
+          const qVal = document.createElement("span");
+          qVal.className = "w-8 text-center text-xs font-bold";
+          qVal.textContent = String(qty);
+
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.className = "w-7 h-7 text-sm font-bold hover:bg-[#F2EFE9]";
+          plus.textContent = "+";
+          plus.addEventListener("click", () => {
+            cart.get(key).qty += 1;
+            updateCartUI();
+          });
+
+          qtyBox.append(minus, qVal, plus);
+
+          const linePrice = document.createElement("span");
+          linePrice.className = "text-xs font-bold text-[#11100F]";
+          linePrice.textContent = `${item.price * qty} ${CONFIG.currency}`;
+
+          bottom.append(qtyBox, linePrice);
+          info.append(top, bottom);
+          row.append(img, info);
+          container.appendChild(row);
+        });
+      }
+
+      el("summarySubtotal").textContent = `${subtotal} ${CONFIG.currency}`;
+      if (hasDiscount) {
+        el("summaryDiscountRow").classList.remove("hidden");
+        el("summaryDiscount").textContent = `-${discount} ${CONFIG.currency}`;
+      } else {
+        el("summaryDiscountRow").classList.add("hidden");
+      }
+      el("summaryShipping").textContent = count === 0 ? `0 ${CONFIG.currency}` : hasFreeShip ? "مجاني" : `${shipping} ${CONFIG.currency}`;
+      el("summaryTotal").textContent = `${total} ${CONFIG.currency}`;
+
+      const waBtn = el("checkoutWaBtn");
+      const cleanPhone = String(CONFIG.whatsappPhone).replace(/\D/g, "");
+      if (count === 0) {
+        waBtn.classList.add("opacity-50", "pointer-events-none");
+        waBtn.href = "#";
+      } else {
+        waBtn.classList.remove("opacity-50", "pointer-events-none");
+        const lines = [
+          `طلب جديد من ${CONFIG.brand}:`,
+          ...items.map((i) => `- ${i.item.name} [${i.variant}] × ${i.qty} = ${i.item.price * i.qty} ${CONFIG.currency}`),
+          `المجموع الفرعي: ${subtotal} ${CONFIG.currency}`,
+          ...(hasDiscount ? [`الخصم: -${discount} ${CONFIG.currency}`] : []),
+          `التوصيل: ${hasFreeShip ? "مجاني" : `${shipping} ${CONFIG.currency}`}`,
+          `الإجمالي النهائي: ${total} ${CONFIG.currency}`
+        ];
+        waBtn.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+    }
+
+    function init() {
+      el("yearNow").textContent = String(new Date().getFullYear());
+      el("footerIgLink").href = CONFIG.instagramUrl;
+      el("footerWaLink").href = `https://wa.me/${String(CONFIG.whatsappPhone).replace(/\D/g, "")}`;
+
+      const track = el("marqueeTrack");
+      const content = [...CONFIG.marqueeItems, ...CONFIG.marqueeItems];
+      content.forEach((txt) => {
+        const span = document.createElement("span");
+        span.textContent = txt;
+        track.appendChild(span);
+      });
+
+      el("openCartBtn").addEventListener("click", openDrawer);
+      el("closeCartBtn").addEventListener("click", closeDrawer);
+      el("drawerBackdrop").addEventListener("click", closeDrawer);
+
+      renderCollections();
+      updateCartUI();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
